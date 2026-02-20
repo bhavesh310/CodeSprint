@@ -1,5 +1,4 @@
 from fastapi import APIRouter, HTTPException, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 from models.contest import Contest, ContestCreate, ContestLeaderboard
 from routes.auth import get_current_user
@@ -10,9 +9,10 @@ router = APIRouter()
 
 @router.get("/contests", response_model=List[Contest])
 async def get_contests(
-    db: AsyncIOMotorDatabase,
+    request: Request,
     status: str = "upcoming"
 ):
+    db = request.app.state.db
     now = datetime.now(timezone.utc)
     
     query = {}
@@ -31,8 +31,9 @@ async def get_contests(
 @router.get("/contests/{contest_id}")
 async def get_contest(
     contest_id: str,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     contest_doc = await db.contests.find_one(
         {"contest_id": contest_id},
         {"_id": 0}
@@ -46,9 +47,9 @@ async def get_contest(
 @router.post("/contests/{contest_id}/join")
 async def join_contest(
     contest_id: str,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     contest_doc = await db.contests.find_one({"contest_id": contest_id})
@@ -83,8 +84,9 @@ async def join_contest(
 @router.get("/contests/{contest_id}/leaderboard", response_model=List[ContestLeaderboard])
 async def get_contest_leaderboard(
     contest_id: str,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     participants = await db.contest_participants.find(
         {"contest_id": contest_id},
         {"_id": 0}
@@ -114,9 +116,9 @@ async def get_contest_leaderboard(
 @router.post("/contests", response_model=Contest)
 async def create_contest(
     contest_data: ContestCreate,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     if user.role != "admin":

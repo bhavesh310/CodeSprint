@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from services.payment_service import PaymentService
 from routes.auth import get_current_user
 from pydantic import BaseModel
@@ -12,9 +11,9 @@ class CheckoutRequest(BaseModel):
 @router.post("/checkout")
 async def create_checkout(
     checkout_data: CheckoutRequest,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     payment_service = PaymentService(db)
@@ -29,9 +28,9 @@ async def create_checkout(
 @router.get("/verify/{session_id}")
 async def verify_payment(
     session_id: str,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     payment_service = PaymentService(db)

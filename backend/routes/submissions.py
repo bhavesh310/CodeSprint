@@ -1,5 +1,4 @@
 from fastapi import APIRouter, HTTPException, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 from models.submission import SubmissionCreate, SubmissionResult, Submission
 from services.code_execution_service import CodeExecutionService
@@ -16,8 +15,9 @@ class RunCodeRequest(BaseModel):
 @router.post("/run")
 async def run_code(
     request_data: RunCodeRequest,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     execution_service = CodeExecutionService(db)
     result = await execution_service.execute_code(
         request_data.language,
@@ -30,9 +30,9 @@ async def run_code(
 @router.post("/submit", response_model=SubmissionResult)
 async def submit_code(
     submission: SubmissionCreate,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     execution_service = CodeExecutionService(db)
@@ -48,9 +48,9 @@ async def submit_code(
 @router.get("/submissions", response_model=List[Submission])
 async def get_submissions(
     request: Request,
-    db: AsyncIOMotorDatabase,
     problem_id: str = None
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     query = {"user_id": user.user_id}

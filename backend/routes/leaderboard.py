@@ -1,5 +1,4 @@
-from fastapi import APIRouter
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from fastapi import APIRouter, Request
 from typing import List
 from models.user import UserProfile
 
@@ -7,10 +6,11 @@ router = APIRouter()
 
 @router.get("/leaderboard", response_model=List[UserProfile])
 async def get_leaderboard(
-    db: AsyncIOMotorDatabase,
+    request: Request,
     country: str = None,
     limit: int = 100
 ):
+    db = request.app.state.db
     query = {}
     if country:
         query["country"] = country

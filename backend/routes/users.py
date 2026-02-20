@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from routes.auth import get_current_user
 from models.user import UserProfile
 from datetime import datetime, timezone
@@ -8,10 +7,8 @@ from typing import Dict, List
 router = APIRouter()
 
 @router.get("/dashboard")
-async def get_dashboard(
-    request: Request,
-    db: AsyncIOMotorDatabase
-):
+async def get_dashboard(request: Request):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     recent_submissions = await db.submissions.find(
@@ -48,8 +45,9 @@ async def get_dashboard(
 @router.get("/profile/{user_id}")
 async def get_user_profile(
     user_id: str,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user_doc = await db.users.find_one(
         {"user_id": user_id},
         {"_id": 0}

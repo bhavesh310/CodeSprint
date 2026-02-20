@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Request
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from routes.auth import get_current_user
 from services.ai_hint_service import AIHintService
 from pydantic import BaseModel
@@ -13,9 +12,9 @@ class HintRequest(BaseModel):
 @router.post("/hint")
 async def get_hint(
     request_data: HintRequest,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     hint_service = AIHintService(db)
