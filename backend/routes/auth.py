@@ -26,8 +26,9 @@ async def get_current_user(request: Request, db) -> User:
 async def create_session(
     request: SessionRequest,
     response: Response,
-    db: AsyncIOMotorDatabase
+    req: Request
 ):
+    db = req.app.state.db
     auth_service = AuthService(db)
     user, session_token = await auth_service.create_session(request.session_id)
     auth_service.set_session_cookie(response, session_token)
@@ -38,19 +39,14 @@ async def create_session(
     }
 
 @router.get("/me")
-async def get_current_user_info(
-    request: Request,
-    db: AsyncIOMotorDatabase
-):
+async def get_current_user_info(request: Request):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     return user.model_dump()
 
 @router.post("/logout")
-async def logout(
-    request: Request,
-    response: Response,
-    db: AsyncIOMotorDatabase
-):
+async def logout(request: Request, response: Response):
+    db = request.app.state.db
     auth_service = AuthService(db)
     token = auth_service.get_auth_token(request)
     
@@ -62,9 +58,9 @@ async def logout(
 @router.patch("/profile")
 async def update_profile(
     update_data: UserUpdate,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     update_dict = {k: v for k, v in update_data.model_dump().items() if v is not None}
