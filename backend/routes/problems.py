@@ -95,9 +95,9 @@ async def get_problem(
 @router.post("/problems", response_model=Problem)
 async def create_problem(
     problem_data: ProblemCreate,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     if user.role != "admin":
