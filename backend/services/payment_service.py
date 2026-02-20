@@ -88,6 +88,9 @@ class PaymentService:
         
         status = await stripe_checkout.get_checkout_status(session_id)
         
+        if payment_doc["payment_status"] == "completed":
+            return True
+        
         if status.payment_status == "paid":
             await self.db.payment_transactions.update_one(
                 {"session_id": session_id},
