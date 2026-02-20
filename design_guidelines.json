@@ -1,0 +1,128 @@
+{
+  "brand_identity": {
+    "name": "CodeSprint",
+    "tagline": "The E-Sport of Coding",
+    "tone": "Electric, Competitive, Precision, Flow-State",
+    "archetype": "The Performance Pro mixed with Electric & Neon"
+  },
+  "design_philosophy": {
+    "core_principles": [
+      "Fusion over Imitation: Mix Code Editor utility with E-Sports hype.",
+      "Dark Mode Only: The default state is deep focus.",
+      "Motion is Feedback: Every action gets a micro-interaction.",
+      "Data is Art: Analytics should look like a HUD."
+    ],
+    "anti_patterns": [
+      "No 'Bootstrap' columns.",
+      "No boring 'Inter' headings.",
+      "No pure black (#000000) backgrounds - use tinted rich black.",
+      "No flat cards - use glass or borders."
+    ]
+  },
+  "color_palette": {
+    "backgrounds": {
+      "default": "#0A0A0B",
+      "surface_100": "#121214",
+      "surface_200": "#18181B",
+      "surface_300": "#27272A",
+      "glass": "rgba(255, 255, 255, 0.03)"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "tertiary": "#52525B",
+      "brand": "#A78BFA"
+    },
+    "accents": {
+      "primary": "#7C3AED",
+      "primary_glow": "rgba(124, 58, 237, 0.5)",
+      "secondary": "#3B82F6",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444"
+    },
+    "gradients": {
+      "brand_text": "linear-gradient(135deg, #FFFFFF 0%, #A78BFA 100%)",
+      "primary_button": "linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%)",
+      "hero_glow": "conic-gradient(from 180deg at 50% 50%, #2a8af6 0deg, #a853ba 180deg, #e92a67 360deg)"
+    }
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "rules": {
+      "headings": "Tracking-tight (-0.02em). Weight 600 or 700.",
+      "body": "Relaxed line-height (1.6).",
+      "code": "Ligatures enabled. Optical sizing."
+    },
+    "installation": "Add: @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap'); to index.css"
+  },
+  "components_style": {
+    "cards": {
+      "default": "bg-card/50 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl",
+      "hover": "hover:border-primary/50 transition-colors duration-300",
+      "active": "ring-1 ring-primary shadow-[0_0_20px_rgba(124,58,237,0.3)]"
+    },
+    "buttons": {
+      "primary": "bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 shadow-[0_0_15px_rgba(124,58,237,0.4)] transition-all active:scale-95",
+      "secondary": "bg-white/5 text-white border border-white/10 hover:bg-white/10 backdrop-blur-md",
+      "ghost": "text-zinc-400 hover:text-white hover:bg-white/5"
+    },
+    "inputs": {
+      "default": "bg-zinc-900/50 border-white/10 focus:border-primary focus:ring-1 focus:ring-primary/50 rounded-lg placeholder:text-zinc-600"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": "Bento Grid: Dense, 4-column grid. Use col-span-2 for charts, col-span-1 for stats.",
+    "landing": "Asymmetrical Tetris: Hero full width, Features in offset 2x2 grids, Testimonials in masonry.",
+    "coding_interface": "Panels: Resizable split panes using 'react-resizable-panels' style (if available) or flex-grow.",
+    "spacing": "Generous padding (p-6, p-8) inside containers. Gap-6 between grid items."
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use heavily in navigation, modals, and floating panels. Class: backdrop-blur-xl bg-black/40 border-white/10.",
+    "glows": "Use radial gradients behind key elements. Example: absolute -z-10 bg-primary/20 blur-3xl rounded-full.",
+    "borders": "1px solid border-white/10. For active items, use a gradient border."
+  },
+  "motion": {
+    "library": "framer-motion",
+    "types": {
+      "page_load": "opacity: 0, y: 20 -> opacity: 1, y: 0 (duration 0.5s)",
+      "hover": "scale: 1.02 (spring stiffness 300)",
+      "list_stagger": "staggerChildren: 0.1"
+    }
+  },
+  "assets": {
+    "icons_library": "lucide-react",
+    "images": {
+      "hero_background": "https://images.pexels.com/photos/30547575/pexels-photo-30547575.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "coding_context": "https://images.pexels.com/photos/5473302/pexels-photo-5473302.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "gamification_trophy": "https://images.unsplash.com/photo-1754738381797-6066f4759065?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "team_community": "https://images.unsplash.com/photo-1565882694798-4c9d004e65b7?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "abstract_glow": "https://images.unsplash.com/photo-1759437857324-fca900e82c27?crop=entropy&cs=srgb&fm=jpg&q=85"
+    }
+  },
+  "specific_instructions": {
+    "for_main_agent": [
+      "1. FONT INSTALLATION: You MUST add the Google Fonts import to /app/frontend/src/index.css as the FIRST line.",
+      "2. SHADCN CUSTOMIZATION: Do not use default Shadcn styles. Override border-radius to '0.75rem' (rounded-xl) and border colors to 'border-white/10'.",
+      "3. GRADIENTS: Use the 'hero_glow' gradient for the main landing page background (as a blur layer).",
+      "4. DATA-TESTID: Add data-testid attributes to all buttons, inputs, and links.",
+      "5. TOASTS: Use 'sonner' for all notifications.",
+      "6. MONACO EDITOR: Ensure the editor theme matches the app dark theme (use 'vs-dark').",
+      "7. DASHBOARD: Use a Bento grid layout. Don't just stack cards vertically.",
+      "8. AUTH PAGES: Use a split layout - Left side form, Right side abstract 3D visual (hero_background).",
+      "9. HEADER: Sticky, glassmorphism, with a glowing bottom border on scroll."
+    ]
+  },
+  "universal_guidelines": [
+    "You tend to converge toward generic outputs. Avoid this.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "NEVER use generic centered layouts. Use grids.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable."
+  ]
+}
