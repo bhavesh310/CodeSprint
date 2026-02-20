@@ -130,9 +130,9 @@ async def create_problem(
 @router.delete("/problems/{problem_id}")
 async def delete_problem(
     problem_id: str,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     user = await get_current_user(request, db)
     
     if user.role != "admin":
