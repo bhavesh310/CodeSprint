@@ -78,7 +78,7 @@ class PaymentService:
         if payment_doc["payment_status"] == "completed":
             return True
         
-        host_url = os.environ.get("REACT_APP_BACKEND_URL", "http://localhost:8001")
+        host_url = os.environ['APP_URL']
         webhook_url = f"{host_url}/api/webhook/stripe"
         
         stripe_checkout = StripeCheckout(
