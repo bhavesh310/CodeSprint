@@ -1,5 +1,4 @@
 from fastapi import APIRouter, HTTPException, Request, Query
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List, Optional
 from models.problem import Problem, ProblemCreate, ProblemList
 from routes.auth import get_current_user
@@ -12,11 +11,11 @@ router = APIRouter()
 @router.get("/problems", response_model=List[ProblemList])
 async def get_problems(
     request: Request,
-    db: AsyncIOMotorDatabase,
     difficulty: Optional[str] = Query(None),
     tags: Optional[str] = Query(None),
     search: Optional[str] = Query(None)
 ):
+    db = request.app.state.db
     try:
         user = await get_current_user(request, db)
         user_id = user.user_id
