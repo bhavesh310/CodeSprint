@@ -1,5 +1,4 @@
-from fastapi import APIRouter, HTTPException, Response, Request, Depends
-from motor.motor_asyncio import AsyncIOMotorDatabase
+from fastapi import APIRouter, HTTPException, Response, Request
 from services.auth_service import AuthService
 from models.user import User, UserUpdate
 from pydantic import BaseModel
@@ -9,10 +8,7 @@ router = APIRouter()
 class SessionRequest(BaseModel):
     session_id: str
 
-async def get_current_user(
-    request: Request,
-    db: AsyncIOMotorDatabase
-) -> User:
+async def get_current_user(request: Request, db) -> User:
     auth_service = AuthService(db)
     token = auth_service.get_auth_token(request)
     
