@@ -34,15 +34,6 @@ async def root():
 async def health_check():
     return {"status": "healthy"}
 
-from fastapi import Depends
-
-def get_db(request: Request):
-    return request.app.state.db
-
-for route_module in [auth, problems, submissions, hints, contests, payments, leaderboard, users]:
-    for route in route_module.router.routes:
-        route.dependencies.append(Depends(get_db))
-
 api_router.include_router(auth.router, prefix="/auth", tags=["auth"])
 api_router.include_router(problems.router, prefix="/problems", tags=["problems"])
 api_router.include_router(submissions.router, prefix="/submissions", tags=["submissions"])
