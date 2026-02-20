@@ -92,19 +92,23 @@ async def get_contest_leaderboard(
         {"_id": 0}
     ).sort("score", -1).to_list(100)
     
+    user_ids = [p["user_id"] for p in participants]
+    users = await db.users.find(
+        {"user_id": {"$in": user_ids}},
+        {"_id": 0, "user_id": 1, "name": 1, "picture": 1}
+    ).to_list(100)
+    users_dict = {u["user_id"]: u for u in users}
+    
     leaderboard = []
     rank = 1
     
     for participant in participants:
-        user_doc = await db.users.find_one(
-            {"user_id": participant["user_id"]},
-            {"_id": 0, "name": 1, "picture": 1}
-        )
+        user_data = users_dict.get(participant["user_id"], {"name": "Unknown", "picture": None})
         
         leaderboard.append(ContestLeaderboard(
             user_id=participant["user_id"],
-            name=user_doc["name"] if user_doc else "Unknown",
-            picture=user_doc.get("picture") if user_doc else None,
+            name=user_data["name"],
+            picture=user_data.get("picture"),
             score=participant["score"],
             problems_solved=participant["problems_solved"],
             rank=rank
