@@ -62,9 +62,9 @@ async def get_problems(
 @router.get("/problems/{problem_id}")
 async def get_problem(
     problem_id: str,
-    request: Request,
-    db: AsyncIOMotorDatabase
+    request: Request
 ):
+    db = request.app.state.db
     problem_doc = await db.problems.find_one(
         {"problem_id": problem_id},
         {"_id": 0}
